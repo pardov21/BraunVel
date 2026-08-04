@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { login as loginRequest } from "../../services/authService";
-import { useAuth } from "../../context/context.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { useNavigate } from "react-router-dom";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
@@ -14,12 +15,19 @@ function LoginForm() {
 
     try {
 
-      const response = await login({
-
+      const response = await loginRequest({
         email,
         password
-
       });
+
+      console.log("RESPONSE COMPLETA:", response);
+
+      if (!response.user || !response.token) {
+        throw new Error(
+          "La respuesta del backend no contiene user o token"
+        );
+      }
+
 
       login(response.user, response.token);
       navigate("/dashboard");
