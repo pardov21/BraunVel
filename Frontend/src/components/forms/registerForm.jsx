@@ -8,8 +8,7 @@ function RegisterForm() {
     password: "",
     first_name: "",
     last_name: "",
-    birth_date: "",
-    birth_time: ""
+    phone: ""
   });
 
   function handleChange(event) {
@@ -42,9 +41,7 @@ function RegisterForm() {
         user_id: newUser.user.id,
         first_name: formData.first_name,
         last_name: formData.last_name,
-        birth_date: formData.birth_date,
-        birth_time: formData.birth_time,
-
+        phone: formData.phone
       };
 
       console.log("5. Datos del perfil a enviar al backend:", profileData);
@@ -113,29 +110,18 @@ function RegisterForm() {
       </div>
 
       <div>
-        <label htmlFor="birth-date">Fecha de nacimiento</label>
+        <label htmlFor="phone-number">Número de teléfono</label>
 
         <input
-          id="birth-date"
-          name="birth_date"
-          type="date"
-          value={formData.birth_date}
+          id="phone-number"
+          name="phone"
+          type="text"
+          value={formData.phone}
           onChange={handleChange}
           required
         />
       </div>
 
-      <div>
-        <label htmlFor="birth-time">Hora de nacimiento</label>
-
-        <input
-          id="birth-time"
-          name="birth_time"
-          type="time"
-          value={formData.birth_time}
-          onChange={handleChange}
-        />
-      </div>
 
       <button type="submit">
         Crear cuenta

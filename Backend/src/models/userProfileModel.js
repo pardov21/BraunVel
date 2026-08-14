@@ -4,8 +4,7 @@ async function createUserProfile(
     user_id,
     first_name,
     last_name,
-    birth_date,
-    birth_time
+    phone
 ) {
 
     const result = await pool.query(
@@ -15,12 +14,11 @@ async function createUserProfile(
             user_id,
             first_name,
             last_name,
-            birth_date,
-            birth_time
+            phone
         )
 
         VALUES
-        ($1,$2,$3,$4,$5)
+        ($1,$2,$3,$4)
 
         RETURNING *`,
 
@@ -28,8 +26,7 @@ async function createUserProfile(
             user_id,
             first_name,
             last_name,
-            birth_date,
-            birth_time
+            phone
         ]
 
     );
