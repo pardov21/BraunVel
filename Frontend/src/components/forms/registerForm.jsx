@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createUser, createUserProfile } from "../../services/userService";
+import "../../styles/register.css";
 
 
 function RegisterForm() {
@@ -56,74 +57,100 @@ function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="register-email">Correo electrónico</label>
+    <form
+      className="register-form"
+      onSubmit={handleSubmit}
+    >
+
+
+      <div className="register-form-row">
+        <div className="register-form-group">
+          <label htmlFor="first-name">
+            Nombre
+          </label>
+
+          <input
+            id="first-name"
+            className="register-form-input"
+            name="first_name"
+            type="text"
+            value={formData.first_name}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="register-form-group">
+          <label htmlFor="last-name">
+            Apellido
+          </label>
+
+          <input
+            id="last-name"
+            className="register-form-input"
+            name="last_name"
+            type="text"
+            value={formData.last_name}
+            onChange={handleChange}
+            required
+          />
+        </div>
+      </div>
+
+      <div className="register-form-group">
+        <label htmlFor="phone-number">
+          Número de teléfono
+        </label>
+
+        <input
+          id="phone-number"
+          className="register-form-input"
+          name="phone"
+          type="tel"
+          placeholder="+52 442 000 0000"
+          value={formData.phone}
+          onChange={handleChange}
+          required
+        />
+      </div>
+      <div className="register-form-group">
+        <label htmlFor="register-email">
+          Correo electrónico
+        </label>
 
         <input
           id="register-email"
+          className="register-form-input"
           name="email"
           type="email"
+          placeholder="correo@ejemplo.com"
           value={formData.email}
           onChange={handleChange}
           required
         />
       </div>
 
-      <div>
-        <label htmlFor="register-password">Contraseña</label>
+      <div className="register-form-group">
+        <label htmlFor="register-password">
+          Contraseña
+        </label>
 
         <input
           id="register-password"
+          className="register-form-input"
           name="password"
           type="password"
+          placeholder="Ingresa una contraseña"
           value={formData.password}
           onChange={handleChange}
           required
         />
       </div>
 
-      <div>
-        <label htmlFor="first-name">Nombre</label>
-
-        <input
-          id="first-name"
-          name="first_name"
-          type="text"
-          value={formData.first_name}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-      <div>
-        <label htmlFor="last-name">Apellido</label>
-
-        <input
-          id="last-name"
-          name="last_name"
-          type="text"
-          value={formData.last_name}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-      <div>
-        <label htmlFor="phone-number">Número de teléfono</label>
-
-        <input
-          id="phone-number"
-          name="phone"
-          type="text"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-
-      <button type="submit">
+      <button
+        className="register-form-button"
+        type="submit"
+      >
         Crear cuenta
       </button>
     </form>

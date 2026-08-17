@@ -2,6 +2,7 @@ import { useState } from "react";
 import { login as loginRequest } from "../../services/authService";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useNavigate } from "react-router-dom";
+import "../../styles/loginForm.css";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
@@ -43,32 +44,46 @@ function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="email">Correo electrónico</label>
+    <form
+      className="login-form"
+      onSubmit={handleSubmit}
+    >
+      <div className="login-form-group">
+        <label htmlFor="email">
+          Correo electrónico
+        </label>
 
         <input
           id="email"
+          className="login-form-input"
           type="email"
+          placeholder="correo@ejemplo.com"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           required
         />
       </div>
 
-      <div>
-        <label htmlFor="password">Contraseña</label>
+      <div className="login-form-group">
+        <label htmlFor="password">
+          Contraseña
+        </label>
 
         <input
           id="password"
+          className="login-form-input"
           type="password"
+          placeholder="Ingresa tu contraseña"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           required
         />
       </div>
 
-      <button type="submit">
+      <button
+        className="login-form-button"
+        type="submit"
+      >
         Iniciar sesión
       </button>
     </form>

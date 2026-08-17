@@ -5,6 +5,8 @@ import DashboardPage from "./pages/private/DashboardPage";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PrivateLayout from "./layouts/PrivateLayout";
+import PetsPage from "./pages/private/PetsPages";
+import NewPetPage from "./pages/private/NewPetPage";
 
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/pets" element={<PetsPage />} />
+        <Route path="/pets/new" element={<NewPetPage />} />
       </Route>
     </Routes>
   );

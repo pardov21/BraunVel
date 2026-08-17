@@ -1,0 +1,89 @@
+.pets-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pets-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.pets-header h1 {
+    margin-bottom: 5px;
+}
+
+.pets-header p {
+    margin: 0;
+    color: #666;
+}
+
+.new-pet-button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pets-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(280px, 1fr)
+    );
+    gap: 20px;
+}
+
+.pet-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    background: white;
+}
+
+.pet-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pet-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f2f2;
+    font-size: 30px;
+}
+
+.pet-card-header h2 {
+    margin: 0;
+}
+
+.pet-card-header p {
+    margin: 4px 0 0;
+    color: #777;
+}
+
+.pet-card-body p {
+    margin: 10px 0;
+}
+
+.pet-details-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.empty-pets {
+    text-align: center;
+    padding: 60px 20px;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+}

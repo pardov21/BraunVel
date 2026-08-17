@@ -1,15 +1,22 @@
 import RegisterForm from "../../components/forms/registerForm";
+import "../../styles/register.css";
 
 function RegisterPage() {
   return (
-    <main>
-      <h1>Crear cuenta</h1>
+    <main className="register-page">
+      <div className="register-card">
 
-      <p>
-        Regístrate para recibir recomendaciones personalizadas de aceites.
-      </p>
+        <div className="register-header">
+          <h1>Crear cuenta</h1>
 
-      <RegisterForm />
+          <p>
+            Regístrate para comenzar a cuidar a tus mascotas con BraunVel.
+          </p>
+        </div>
+
+        <RegisterForm />
+
+      </div>
     </main>
   );
 }

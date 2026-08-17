@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import LoginForm from "../../components/forms/LoginForm";
+import "../../styles/loginPage.css";
 
 function HomePage() {
   const navigate = useNavigate();
@@ -9,14 +10,28 @@ function HomePage() {
   }
 
   return (
-    <main>
-      <h1>IshaVel</h1>
+    <main className="login-page">
+      <div className="login-card">
 
-      <LoginForm />
+        <div className="login-header">
+          <h1>BraunVel</h1>
+          <p>Veterinaria en línea para cuidar a tus mascotas</p>
+        </div>
 
-      <button type="button" onClick={goToRegister}>
-        Registrarse
-      </button>
+        <LoginForm />
+
+        <div className="login-register">
+          <span>¿Aún no tienes una cuenta?</span>
+
+          <button
+            type="button"
+            onClick={goToRegister}
+          >
+            Registrarse
+          </button>
+        </div>
+
+      </div>
     </main>
   );
 }

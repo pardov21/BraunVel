@@ -5,12 +5,12 @@ function DashboardPage() {
 
     return (
         <section>
-            <h2>Bienvenido a IshaVel</h2>
+            <h2>Bienvenido a BraunVel</h2>
 
             <p>Tu sesión está activa.</p>
 
             <p>
-                Correo: <strong>{user?.email}</strong>
+                Nombre: <strong>{user?.first_name} {user?.last_name}</strong>
             </p>
         </section>
     );

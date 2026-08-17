@@ -1,5 +1,7 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useNavigate, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import "../styles/privateLayout.css";
+
 
 function PrivateLayout() {
     const { user, logout } = useAuth();
@@ -12,15 +14,38 @@ function PrivateLayout() {
 
     return (
         <div>
-            <header>
-                <h1>IshaVel</h1>
+            <nav className="navbar">
+                <div className="navbar-brand">
+                    <h1>BraunVel</h1>
+                </div>
 
-                <p>{user?.email}</p>
+                <div className="navbar-links">
+                    <NavLink to="/dashboard">
+                        Inicio
+                    </NavLink>
 
-                <button type="button" onClick={handleLogout}>
-                    Cerrar sesión
-                </button>
-            </header>
+                    <NavLink to="/pets">
+                        Mis mascotas
+                    </NavLink>
+
+                    <NavLink to="/appointments">
+                        Citas
+                    </NavLink>
+                </div>
+
+                <div className="navbar-user">
+                    <span>
+                        Hola, {user?.first_name}
+                    </span>
+
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                    >
+                        Cerrar sesión
+                    </button>
+                </div>
+            </nav>
 
             <main>
                 <Outlet />
