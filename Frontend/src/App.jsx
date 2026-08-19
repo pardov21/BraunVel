@@ -7,6 +7,8 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import PrivateLayout from "./layouts/PrivateLayout";
 import PetsPage from "./pages/private/PetsPages";
 import NewPetPage from "./pages/private/NewPetPage";
+import AppointmentsPage from "./pages/private/AppointmentsPage";
+import NewAppointmentPage from "./pages/private/NewAppointmentPage";
 
 
 function App() {
@@ -27,6 +29,8 @@ function App() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/pets" element={<PetsPage />} />
         <Route path="/pets/new" element={<NewPetPage />} />
+        <Route path="/appointments" element={<AppointmentsPage />} />
+        <Route path="/appointments/new" element={<NewAppointmentPage />} />
       </Route>
     </Routes>
   );

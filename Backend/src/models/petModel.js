@@ -70,6 +70,7 @@ async function getPetsByUserId(user_id) {
             s.id AS species_id,
             s.name AS species,
             b.id AS breed_id,
+            p.veterinarian_id,
             b.name AS breed
         FROM app.pets p
         INNER JOIN app.species s
